@@ -1,0 +1,8 @@
+def measure(address, workers):
+    started = perf_counter()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(hit, [address] * REQUESTS))
+    elapsed = perf_counter() - started
+    times = sorted(item[0] for item in results)
+    p95 = times[math.ceil(0.95 * len(times)) - 1]
+    failures = sum(not item[1] for item in results)
